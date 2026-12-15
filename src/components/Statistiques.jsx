@@ -17,16 +17,36 @@ function Statistiques({ bornes }) {
   }, {});
 
   return (
-    <div style={{ background: "#f0f4ff", padding: 15, margin: 10, borderRadius: 8 }}>
-      <h2>Statistiques</h2>
-      <p>Total des bornes : {total}</p>
-      <p>Bornes disponibles : {disponibles}</p>
-      <p>Bornes occupées : {total - disponibles}</p>
-      <p>Puissance moyenne : {puissanceMoyenne.toFixed(1)} kW</p>
+    <div className="stats">
+      <h2>Statistiques du réseau</h2>
+
+      <div className="stats-grid">
+        <div className="stat-box">
+          <strong>{total}</strong>
+          Total des bornes
+        </div>
+        <div className="stat-box">
+          <strong>{disponibles}</strong>
+          Disponibles
+        </div>
+        <div className="stat-box">
+          <strong>{total - disponibles}</strong>
+          Occupées
+        </div>
+        <div className="stat-box">
+          <strong>{puissanceMoyenne.toFixed(1)} kW</strong>
+          Puissance moyenne
+        </div>
+      </div>
+
       <h3>Bornes par ville</h3>
-      {Object.entries(parVille).map(([ville, nb]) => (
-        <p key={ville}>{ville} : {nb}</p>
-      ))}
+      <div className="villes">
+        {Object.entries(parVille).map(([ville, nb]) => (
+          <span key={ville} className="ville-tag">
+            {ville} : {nb}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

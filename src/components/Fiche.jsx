@@ -1,27 +1,29 @@
+import { useEffect, useRef } from "react";
+
 function Fiche({ borne, onFermer }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (borne && ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [borne]);
+
   if (!borne) return null;
 
   return (
-    <div
-      style={{
-        background: "#fff8e6",
-        border: "2px solid #f0b429",
-        borderRadius: 8,
-        padding: 15,
-        margin: 10,
-      }}
-    >
+    <div className="fiche" ref={ref}>
       <h2>{borne.nom}</h2>
+      <span className={borne.disponible ? "badge ok" : "badge ko"}>
+        {borne.disponible ? "Disponible" : "Occupée"}
+      </span>
       <p>Ville : {borne.ville}</p>
       <p>Adresse : {borne.adresse}</p>
       <p>Puissance : {borne.puissance} kW</p>
       <p>Connecteur : {borne.connecteur}</p>
       <p>Nombre de prises : {borne.nbPrises}</p>
       <p>Prix : {borne.prix} DT/kWh</p>
-      <p>Statut : {borne.disponible ? "Disponible" : "Occupée"}</p>
-      <button onClick={onFermer} style={{ padding: 8 }}>
-        Fermer
-      </button>
+      <button onClick={onFermer}>Fermer</button>
     </div>
   );
 }

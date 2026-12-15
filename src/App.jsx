@@ -20,45 +20,47 @@ function App() {
     });
 
   return (
-    <div style={{ padding: 20 }}>
+    <div>
       <h1>EV Tunisia</h1>
 
       <Statistiques bornes={bornes} />
 
-      <input
-        type="text"
-        placeholder="Rechercher par nom ou ville..."
-        value={recherche}
-        onChange={(e) => setRecherche(e.target.value)}
-        style={{ padding: 8, width: 300, marginRight: 10 }}
-      />
-
-      <select
-        value={filtre}
-        onChange={(e) => setFiltre(e.target.value)}
-        style={{ padding: 8 }}
-      >
-        <option value="toutes">Toutes</option>
-        <option value="disponibles">Disponibles</option>
-        <option value="occupees">Occupées</option>
-      </select>
+      <div className="controls">
+        <input
+          type="text"
+          placeholder="Rechercher par nom ou ville..."
+          value={recherche}
+          onChange={(e) => setRecherche(e.target.value)}
+        />
+        <select value={filtre} onChange={(e) => setFiltre(e.target.value)}>
+          <option value="toutes">Toutes</option>
+          <option value="disponibles">Disponibles</option>
+          <option value="occupees">Occupées</option>
+        </select>
+      </div>
 
       <p>{resultat.length} borne(s) trouvée(s)</p>
 
       <Fiche borne={selection} onFermer={() => setSelection(null)} />
 
-      <Carte bornes={resultat} />
+      <Carte bornes={resultat} selection={selection} />
 
-      {resultat.map((b) => (
-        <div key={b.id} style={{ border: "1px solid #ccc", margin: 10, padding: 10 }}>
-          <h3>{b.nom}</h3>
-          <p>{b.ville} - {b.puissance} kW - {b.connecteur}</p>
-          <p>{b.disponible ? "Disponible" : "Occupée"}</p>
-          <button onClick={() => setSelection(b)} style={{ padding: 8 }}>
-            Voir détails
-          </button>
-        </div>
-      ))}
+      <div className="grid">
+        {resultat.map((b) => (
+          <div
+            key={b.id}
+            className={b.disponible ? "card" : "card occupee"}
+          >
+            <h3>{b.nom}</h3>
+            <span className={b.disponible ? "badge ok" : "badge ko"}>
+              {b.disponible ? "Disponible" : "Occupée"}
+            </span>
+            <p>{b.ville}</p>
+            <p>{b.puissance} kW - {b.connecteur}</p>
+            <button onClick={() => setSelection(b)}>Voir détails</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
