@@ -1,16 +1,56 @@
-# React + Vite
+# EV Tunisia
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application web de localisation et de gestion des bornes de recharge pour voitures électriques en Tunisie.
 
-Currently, two official plugins are available:
+## Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Carte interactive de la Tunisie avec les bornes (Leaflet + OpenStreetMap)
+- Liste des bornes sous forme de cartes
+- Recherche par nom ou par ville
+- Filtre par disponibilité (toutes, disponibles, occupées)
+- Fiche détaillée de chaque borne (adresse, puissance, connecteur, prix, nombre de prises)
+- Zoom automatique sur la borne sélectionnée
+- Statistiques du réseau (total, disponibles, occupées, puissance moyenne, bornes par ville)
 
-## React Compiler
+## Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React JS (Vite)
+- react-leaflet / Leaflet
+- JavaScript : `map()`, `filter()`, `reduce()`
 
-## Expanding the Oxlint configuration
+## Structure du projet
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```
+src/
+├── components/
+│   ├── Carte.jsx
+│   ├── Fiche.jsx
+│   └── Statistiques.jsx
+├── data/
+│   └── bornes.js
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+```
+
+## Utilisation de map(), filter() et reduce()
+
+- `map()` : affichage dynamique de la liste des bornes et des marqueurs sur la carte
+- `filter()` : recherche par nom/ville et filtre par disponibilité
+- `reduce()` : calcul des statistiques (nombre de bornes disponibles, puissance moyenne, bornes par ville)
+
+## Installation
+
+```
+git clone https://github.com/benjeddoumouha02-boop/ev-tunisia.git
+cd ev-tunisia
+npm install
+npm run dev
+```
+
+L'application est accessible sur http://localhost:5173
+
+## Auteur
+
+Mouha
